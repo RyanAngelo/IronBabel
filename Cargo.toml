@@ -16,7 +16,12 @@ zeromq = "0.4"
 # HTTP server and client
 axum = { version = "0.8.8", features = ["ws"] }
 hyper = "1.1"
-reqwest = { version = "0.12", features = ["json", "stream", "http2"] }
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "stream",
+    "http2",
+    "rustls-tls-native-roots",
+] }
 tokio-tungstenite = "0.24"
 
 # Protocol support
